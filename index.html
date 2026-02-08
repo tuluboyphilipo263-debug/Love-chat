@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffe6f2, #ffffff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .chat-container {
+            width: 400px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #ff6699;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+        }
+        .messages {
+            height: 300px;
+            padding: 10px;
+            overflow-y: auto;
+            background-color: #fdf0f7;
+        }
+        .message {
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        .user-msg {
+            background-color: #ffb3cc;
+            margin-left: auto;
+        }
+        .bot-msg {
+            background-color: #ffe6f2;
+            margin-right: auto;
+        }
+        .input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+        .input-area input {
+            width: 80%;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+        }
+        .input-area button {
+            width: 20%;
+            border: none;
+            background-color: #ff6699;
+            color: white;
+            font-size: 18px;
+        }
+        .tuluboy-link {
+            text-align: center;
+            padding: 10px;
+            background-color: #fff;
+            font-size: 18px;
+        }
+        .tuluboy-link a {
+            color: #ff3399;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="header">💖 Love Chat 💖</div>
+
+    <div id="messages" class="messages"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Say something loving...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="tuluboy-link">
+        Visit our partner: 
+        <a href="https://www.tuluboy.co.tz" target="_blank">Tuluboy Company</a>
+    </div>
+</div>
+
+<script>
+    function addMessage(text, className) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = "message " + className;
+        msgDiv.innerText = text;
+        document.getElementById("messages").appendChild(msgDiv);
+        document.getElementById("messages").scrollTop = document.getElementById("messages").scrollHeight;
+    }
+
+    function sendMessage() {
+        const input = document.getElementById("userInput");
+        const text = input.value.trim();
+        if (text === "") return;
+
+        addMessage(text, "user-msg");
+        input.value = "";
+        
+        setTimeout(() => {
+            const loveResponses = [
+                "You're so amazing! 💕",
+                "I love talking to you! 😊",
+                "Your words make my heart flutter 💓",
+                "You're beautiful inside and out 💖",
+                "I enjoy every moment with you 💘"
+            ];
+            const response = loveResponses[Math.floor(Math.random() * loveResponses.length)];
+            addMessage(response, "bot-msg");
+        }, 800);
+    }
+</script>
+
+</body>
+</html>
